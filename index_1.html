@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Dome Foundation · Отчет для Совета директоров · 2 квартал 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DOME FOUNDATION — BOARD REPORT · Q2 2026
+   Дизайн-токены
+   ============================================================ */
+:root{
+  --bg:          #EFEBF7;   /* светло-фиолетовый фон */
+  --bg-soft:     #E7E1F3;
+  --surface:     #FFFFFF;   /* карточки */
+  --ink:         #17102B;   /* основной текст */
+  --ink-2:       #5A4E78;   /* вторичный текст */
+  --ink-3:       #8B7FA8;   /* приглушенный */
+  --purple:      #33235F;   /* темно-фиолетовый */
+  --purple-soft: #EDE8F8;
+  --accent:      #C8102E;   /* красный акцент */
+  --accent-dark: #A00D25;
+  --accent-soft: #FBEAED;
+  --line:        #DED6EE;   /* границы */
+  --ok:          #1D7A4D;   /* статус: позитив */
+  --ok-soft:     #E5F3EC;
+  --warn:        #9A5B00;   /* статус: внимание */
+  --warn-soft:   #FCF1DF;
+  --bad:         #C8102E;   /* статус: критично */
+  --bad-soft:    #FBEAED;
+  --neu:         #5A4E78;   /* статус: нейтрально */
+  --neu-soft:    #EDE8F8;
+  --radius:      14px;
+  --shadow:      0 1px 2px rgba(23,16,43,.05), 0 8px 24px rgba(51,35,95,.07);
+  --shadow-hover:0 2px 4px rgba(23,16,43,.06), 0 14px 34px rgba(51,35,95,.13);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---------- Шапка ---------- */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(239,235,247,.88);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1160px;margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;gap:24px;height:64px;
+}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0;text-decoration:none;color:var(--ink)}
+.brand img{height:36px;width:auto;display:block}
+.brand-mark{
+  display:none;width:36px;height:36px;border-radius:9px;
+  background:var(--purple);color:#fff;
+  align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;letter-spacing:.5px;
+}
+.brand-name{font-weight:700;font-size:15px;letter-spacing:.01em;white-space:nowrap}
+.brand-name small{display:block;font-weight:500;font-size:11px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  white-space:nowrap;text-decoration:none;color:var(--ink-2);
+  font-size:13.5px;font-weight:500;padding:7px 12px;border-radius:8px;
+  transition:background .15s ease,color .15s ease;
+}
+.nav a:hover{background:var(--purple-soft);color:var(--purple)}
+
+/* ---------- Hero ---------- */
+.hero{max-width:1160px;margin:0 auto;padding:72px 24px 56px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--line);
+  color:var(--accent);font-size:12px;font-weight:700;
+  letter-spacing:.09em;text-transform:uppercase;
+  padding:7px 14px;border-radius:999px;margin-bottom:28px;
+}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero h1{
+  font-size:clamp(34px,5.4vw,58px);font-weight:800;line-height:1.08;
+  letter-spacing:-.025em;color:var(--purple);max-width:820px;
+}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{
+  margin-top:22px;font-size:17.5px;color:var(--ink-2);max-width:660px;
+}
+.hero-meta{
+  margin-top:36px;display:flex;flex-wrap:wrap;gap:12px 40px;
+  padding-top:24px;border-top:1px solid var(--line);
+}
+.hero-meta div{font-size:13.5px;color:var(--ink-3)}
+.hero-meta strong{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-top:2px}
+
+/* ---------- Каркас секций ---------- */
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:44px 0 12px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+.sec-num{
+  font-size:12.5px;font-weight:700;color:var(--accent);
+  letter-spacing:.12em;flex-shrink:0;
+}
+.sec-head h2{
+  font-size:clamp(22px,3vw,30px);font-weight:750;font-weight:800;
+  letter-spacing:-.02em;color:var(--purple);
+}
+.sec-note{font-size:14px;color:var(--ink-3);margin:-16px 0 24px;max-width:720px}
+
+/* ---------- Карточки, плитки ---------- */
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  transition:box-shadow .2s ease,transform .2s ease;
+}
+.card:hover{box-shadow:var(--shadow-hover)}
+.grid{display:grid;gap:16px}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+
+.stat{padding:22px 22px 20px}
+.stat-label{font-size:13px;font-weight:500;color:var(--ink-2)}
+.stat-value{
+  font-size:34px;font-weight:800;letter-spacing:-.02em;
+  color:var(--purple);line-height:1.15;margin-top:6px;
+}
+.stat-value small{font-size:17px;font-weight:600;color:var(--ink-2)}
+.stat-hint{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+.stat--accent .stat-value{color:var(--accent)}
+
+/* ---------- Списки ---------- */
+.plainlist{list-style:none}
+.plainlist li{
+  display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);
+  font-size:15px;
+}
+.plainlist li:last-child{border-bottom:none}
+.plainlist .dt{flex-shrink:0;width:120px;font-weight:600;color:var(--purple);font-size:13.5px;padding-top:1px}
+
+/* ---------- Статус-чипы ---------- */
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;
+  white-space:nowrap;
+}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip-ok{color:var(--ok);background:var(--ok-soft)}
+.chip-warn{color:var(--warn);background:var(--warn-soft)}
+.chip-bad{color:var(--bad);background:var(--bad-soft)}
+.chip-neu{color:var(--neu);background:var(--neu-soft)}
+
+/* ---------- Проекты (новые сделки) ---------- */
+.deal{padding:30px;display:flex;flex-direction:column;gap:20px}
+.deal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.deal-tag{
+  font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-soft);
+  padding:5px 11px;border-radius:999px;
+}
+.deal h3{font-size:23px;font-weight:800;letter-spacing:-.015em;color:var(--purple)}
+.deal h3 span{display:block;font-size:14px;font-weight:500;color:var(--ink-2);letter-spacing:0;margin-top:3px}
+.deal-desc{font-size:15px;color:var(--ink-2);max-width:860px}
+.deal-metrics{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.dm{
+  background:var(--purple-soft);border-radius:10px;padding:14px 16px;
+}
+.dm b{
+  display:block;font-size:21px;font-weight:800;letter-spacing:-.01em;
+  color:var(--purple);line-height:1.2;
+}
+.dm span{font-size:12.5px;color:var(--ink-2);display:block;margin-top:3px;line-height:1.4}
+.deal-details{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+.deal-details li{
+  font-size:14px;color:var(--ink-2);padding-left:16px;position:relative;
+}
+.deal-details li::before{
+  content:'';position:absolute;left:0;top:9px;width:6px;height:2px;
+  background:var(--accent);border-radius:2px;
+}
+.deal-details li b{color:var(--ink);font-weight:600}
+.memo-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13.5px;font-weight:600;color:var(--purple);text-decoration:none;
+  border-bottom:1px solid var(--line);padding-bottom:1px;
+  transition:color .15s ease,border-color .15s ease;
+}
+.memo-link:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---------- Голосование ---------- */
+.vote{
+  border-top:1px dashed var(--line);padding-top:20px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.vote-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vote-q{font-size:15px;font-weight:700;color:var(--ink)}
+.vote-q::before{
+  content:'ГОЛОСОВАНИЕ СД';display:block;font-size:10.5px;font-weight:700;
+  letter-spacing:.12em;color:var(--accent);margin-bottom:3px;
+}
+.vote-status{font-size:13px;font-weight:600;color:var(--ok);display:none;align-items:center;gap:6px}
+.vote-status.show{display:inline-flex}
+.vote-actions{display:flex;gap:12px;flex-wrap:wrap}
+.vote-btn{
+  font-family:inherit;font-size:15px;font-weight:700;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 22px;border-radius:10px;cursor:pointer;
+  border:1.5px solid transparent;
+  transition:transform .12s ease,box-shadow .15s ease,background .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease;
+}
+.vote-btn:active{transform:scale(.97)}
+.vote-btn .cnt{
+  font-size:13px;font-weight:700;min-width:26px;text-align:center;
+  padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.25);
+  font-variant-numeric:tabular-nums;
+}
+.vote-yes{background:var(--purple);color:#fff}
+.vote-yes:hover{background:#271a4d;box-shadow:0 6px 16px rgba(51,35,95,.3)}
+.vote-no{background:transparent;color:var(--accent);border-color:var(--accent)}
+.vote-no .cnt{background:var(--accent-soft)}
+.vote-no:hover{background:var(--accent);color:#fff}
+.vote-no:hover .cnt{background:rgba(255,255,255,.25)}
+/* состояние: голос отдан */
+.vote.voted .vote-btn{cursor:default;pointer-events:none;opacity:.45}
+.vote.voted .vote-btn.chosen{opacity:1;box-shadow:0 0 0 3px var(--bg-soft)}
+.vote.voted .vote-yes.chosen{background:var(--purple)}
+.vote.voted .vote-no.chosen{background:var(--accent);color:#fff}
+.vote.voted .vote-no.chosen .cnt{background:rgba(255,255,255,.25)}
+.vote-note{font-size:12px;color:var(--ink-3)}
+.vote-err{font-size:12.5px;color:var(--accent);display:none}
+.vote-err.show{display:block}
+
+/* ---------- Таблицы ---------- */
+.tablecard{overflow:hidden}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+caption{
+  text-align:left;font-size:15px;font-weight:700;color:var(--purple);
+  padding:18px 22px 4px;
+}
+th,td{padding:10px 14px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{
+  font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-3);border-bottom:1px solid var(--line);
+}
+tbody td{border-bottom:1px solid var(--line);color:var(--ink-2);font-variant-numeric:tabular-nums}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:last-child td{border-bottom:none}
+tr.total td{font-weight:700;color:var(--purple);background:var(--purple-soft)}
+td.neg{color:var(--accent);font-weight:600}
+td.pos{color:var(--ok)}
+.tbl-pad{padding-bottom:10px}
+
+/* ---------- Портфель ---------- */
+.pf-item{
+  display:flex;align-items:flex-start;gap:16px;justify-content:space-between;
+  padding:15px 22px;border-bottom:1px solid var(--line);
+}
+.pf-item:last-child{border-bottom:none}
+.pf-name{font-weight:600;font-size:15px;flex-shrink:0;width:190px}
+.pf-text{font-size:14px;color:var(--ink-2);flex:1}
+.pf-chip{flex-shrink:0}
+
+/* ---------- ЗПИФ ---------- */
+.zpif-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.zpif{padding:20px 22px;display:flex;gap:16px}
+.zpif-num{
+  flex-shrink:0;width:32px;height:32px;border-radius:8px;
+  background:var(--purple-soft);color:var(--purple);
+  font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.zpif b{display:block;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.zpif p{font-size:13.5px;color:var(--ink-2)}
+
+/* ---------- HR ---------- */
+.hr-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.hr-row:last-child{border-bottom:none}
+.hr-role{width:250px;flex-shrink:0;font-size:14.5px;font-weight:500}
+.hr-bar{flex:1;height:8px;background:var(--purple-soft);border-radius:4px;overflow:hidden}
+.hr-bar i{display:block;height:100%;background:var(--purple);border-radius:4px}
+.hr-n{width:34px;text-align:right;font-weight:700;color:var(--purple);font-variant-numeric:tabular-nums}
+
+/* ---------- Юрвопрос ---------- */
+.legal-card{padding:30px;display:flex;flex-direction:column;gap:20px}
+.legal-card h3{font-size:19px;font-weight:750;font-weight:800;color:var(--purple);letter-spacing:-.01em;max-width:860px}
+
+/* ---------- Подвал ---------- */
+footer{margin-top:64px;border-top:1px solid var(--line);background:var(--bg-soft)}
+.foot-in{
+  max-width:1160px;margin:0 auto;padding:32px 24px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:13px;color:var(--ink-3);
+}
+.foot-in b{color:var(--purple)}
+
+/* ---------- Анимация появления ---------- */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 960px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .deal-metrics{grid-template-columns:repeat(2,1fr)}
+  .zpif-grid{grid-template-columns:1fr}
+  .deal-details{grid-template-columns:1fr}
+}
+@media (max-width: 720px){
+  .brand-name small{display:none}
+  .hero{padding:52px 20px 40px}
+  .wrap{padding:0 20px}
+  .grid-3{grid-template-columns:1fr}
+  .pf-item{flex-wrap:wrap}
+  .pf-name{width:100%}
+  .pf-chip{order:-1;margin-left:auto}
+  .hr-role{width:170px}
+  .deal{padding:22px}
+  .vote-actions{width:100%}
+  .vote-btn{flex:1;justify-content:center}
+}
+@media (max-width: 480px){
+  .grid-4,.grid-2,.deal-metrics{grid-template-columns:1fr}
+  .plainlist .dt{width:96px}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= ШАПКА ======================= -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">
+      <!-- Логотип: файл «лого 2.png» должен лежать в корне репозитория рядом с index.html -->
+      <img src="лого%202.png" alt="Dome Foundation"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="brand-mark">DF</span>
+      <span class="brand-name">Dome Foundation<small>Board report · Q2 2026</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#community">Сообщество</a>
+      <a href="#events">Мероприятия</a>
+      <a href="#deals">Новые сделки</a>
+      <a href="#portfolio">Портфель</a>
+      <a href="#zpif">ЗПИФ</a>
+      <a href="#finance">Финансы</a>
+      <a href="#loans">Займы</a>
+      <a href="#legal">Юрвопросы</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ======================= HERO ======================= -->
+<main id="top">
+<div class="hero">
+  <h1>Отчет за 2&nbsp;квартал <em>2026</em></h1>
+  <p class="hero-sub">Квартальный отчет фонда Dome Foundation для Совета директоров: динамика сообщества, новые инвестиционные сделки, портфельные компании, ЗПИФ, финансовый результат и вопросы на голосование.</p>
+  <div class="hero-meta">
+    <div>Дата отчета<strong>13 июля 2026</strong></div>
+    <div>Вопросов на голосование<strong>4</strong></div>
+  </div>
+</div>
+
+<!-- ======================= 01 СООБЩЕСТВО ======================= -->
+<section id="community" class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Сообщество</h2></div>
+  <div class="grid grid-4">
+    <div class="card stat">
+      <div class="stat-label">Платящих членов фонда</div>
+      <div class="stat-value">23</div>
+    </div>
+    <div class="card stat">
+      <div class="stat-label">Продажи ЧФ</div>
+      <div class="stat-value">2</div>
+      <div class="stat-hint">Зяблина Н., Оноков А.</div>
+    </div>
+    <div class="card stat">
+      <div class="stat-label">Продажи PDP</div>
+      <div class="stat-value">2</div>
+      <div class="stat-hint">Генкулов С., Адушкин Р.</div>
+    </div>
+    <div class="card stat">
+      <div class="stat-label">Продления</div>
+      <div class="stat-value">4</div>
+      <div class="stat-hint">Колмогоров А., Макиенко С., Соболев А., Мельников А.</div>
+    </div>
+  </div>
+  <div style="margin-top:16px" class="card stat stat--accent">
+    <div class="stat-label">Не продлились</div>
+    <div class="stat-value">4</div>
+    <div class="stat-hint">Старовойтов А., Аверкиев В., Дубин Д., Рыченков В.</div>
+  </div>
+</section>
+
+<!-- ======================= 02 МЕРОПРИЯТИЯ ======================= -->
+<section id="events" class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Мероприятия</h2></div>
+  <div class="grid grid-2">
+    <div class="card" style="padding:24px 26px">
+      <div class="stat-label" style="font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.07em;font-size:12px;margin-bottom:8px">Прошедшие</div>
+      <ul class="plainlist">
+        <li><span class="dt">28 января</span>Инвест-ужин с Константином Сунцовым</li>
+        <li><span class="dt">25 февраля</span>Инвест-ужин с Людмилой Пантелеевой</li>
+        <li><span class="dt">12–15 марта</span>InvestWeekend Нижний Новгород</li>
+        <li><span class="dt">8 апреля</span>Инвест-ужин с Ириной Маминой</li>
+        <li><span class="dt">28 апреля</span>Инвест-ужин с Ильей Пискулиным</li>
+        <li><span class="dt">16–19 июня</span>Форум для девелоперов «Движение»</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:24px 26px">
+      <div class="stat-label" style="font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.07em;font-size:12px;margin-bottom:8px">Предстоящие</div>
+      <ul class="plainlist">
+        <li><span class="dt">16 июля</span>Инвест-ужин с Елизаветой Бражниковой «Архитектура капитала»</li>
+        <li><span class="dt">5–9 августа</span>InvestWeekend Алтай</li>
+      </ul>
+      <div style="margin-top:18px;padding:14px 16px;background:var(--purple-soft);border-radius:10px;font-size:13.5px;color:var(--ink-2)">
+        <b style="color:var(--purple)">Проектный офис — упаковка и сбор:</b> Сады Алтая, Tech Park, ГАБ в г. Ташкент, Light Industrial Шереметьево
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 03 НОВЫЕ СДЕЛКИ ======================= -->
+<section id="deals" class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Новые сделки</h2></div>
+  <p class="sec-note">По каждой сделке Совету директоров предлагается проголосовать: взять проект в сбор или нет. Счетчики голосов общие для всех членов СД и обновляются автоматически.</p>
+
+  <div class="grid" style="gap:20px">
+
+    <!-- ······· Сады Алтая ······· -->
+    <article class="card deal">
+      <div class="deal-top">
+        <h3>Сады Алтая<span>Земельные участки на туристическом Алтае</span></h3>
+        <span class="deal-tag">#private_equity</span>
+      </div>
+      <p class="deal-desc">Формирование земельного банка у села Ая в Алтайском крае как первый этап крупного проекта земельного девелопмента: инвестор входит не в готовый объект, а в стадию формирования базового актива – земли, подготовленной к следующему циклу капитализации.</p>
+      <div class="deal-metrics">
+        <div class="dm"><b>165 га</b><span>целевой размер земельного банка</span></div>
+        <div class="dm"><b>345 млн ₽</b><span>ориентировочная стоимость покупки</span></div>
+        <div class="dm"><b>26 мес</b><span>оптимальный срок реализации</span></div>
+        <div class="dm"><b>от 30%</b><span>доходность инвестора</span></div>
+      </div>
+      <ul class="deal-details">
+        <li><b>Продукт после подготовки:</b> лоты и зоны под ИЖС и рекреацию, лоты 10–50 соток</li>
+        <li><b>Защита инвестора:</b> залог приобретаемой недвижимости</li>
+        <li><b>Статус:</b> кооператив создан, разработана целевая программа, подписан предварительный договор на 86 га, выплачен задаток</li>
+        <li><b>Синдикатор:</b> Артем Андросов</li>
+      </ul>
+      <!-- ЗАМЕНИТЕ «#» на реальную ссылку на меморандум -->
+      <a class="memo-link" href="#" target="_blank" rel="noopener">Ссылка на меморандум →</a>
+      <div class="vote" data-vote="sady-altaya">
+        <div class="vote-head">
+          <span class="vote-q">Взять проект в сбор?</span>
+          <span class="vote-status">✓ Ваш голос учтен</span>
+        </div>
+        <div class="vote-actions">
+          <button class="vote-btn vote-yes" data-choice="za">За <span class="cnt" data-cnt="za">…</span></button>
+          <button class="vote-btn vote-no" data-choice="protiv">Против <span class="cnt" data-cnt="protiv">…</span></button>
+        </div>
+        <div class="vote-err">Не удалось связаться с сервером голосования. Проверьте интернет и обновите страницу.</div>
+        <div class="vote-note">Один голос с одного устройства. Голоса видны всем членам СД.</div>
+      </div>
+    </article>
+
+    <!-- ······· TECH PARK ······· -->
+    <article class="card deal">
+      <div class="deal-top">
+        <h3>Tech Park<span>Обеспеченный заем под технопарк в Екатеринбурге</span></h3>
+        <span class="deal-tag">#займ</span>
+      </div>
+      <p class="deal-desc">Заем на покупку и подготовку земельного участка под технопарк формата Light Industrial на востоке Екатеринбурга с последующим масштабированием на полный земельный банк 7,7 га. Средства идут на ленд-девелопмент: смену ВРИ, получение ТУ и мастер-план. Участок 1,73 га в собственности; локация – пересечение дублера Сибирского тракта и ЕКАД, первая линия магистрали, инженерия (газ, теплотрасса, электроснабжение) подведена.</p>
+      <div class="deal-metrics">
+        <div class="dm"><b>79 млн ₽</b><span>объем привлечения</span></div>
+        <div class="dm"><b>35% годовых</b><span>фиксированный купон</span></div>
+        <div class="dm"><b>9–12 мес</b><span>срок займа</span></div>
+        <div class="dm"><b>5 млн ₽</b><span>минимальный чек</span></div>
+      </div>
+      <ul class="deal-details">
+        <li><b>Выплаты:</b> проценты и тело в конце срока</li>
+        <li><b>Залог земельного участка:</b> независимая оценка 133 млн ₽ (при подтверждении после смены ВРИ)</li>
+        <li><b>Личное поручительство</b> инициатора проекта – предприниматель с активами ~250 млн ₽ (проверено фондом)</li>
+      </ul>
+      <!-- ЗАМЕНИТЕ «#» на реальную ссылку на меморандум -->
+      <a class="memo-link" href="#" target="_blank" rel="noopener">Ссылка на меморандум →</a>
+      <div class="vote" data-vote="tech-park">
+        <div class="vote-head">
+          <span class="vote-q">Взять проект в сбор?</span>
+          <span class="vote-status">✓ Ваш голос учтен</span>
+        </div>
+        <div class="vote-actions">
+          <button class="vote-btn vote-yes" data-choice="za">За <span class="cnt" data-cnt="za">…</span></button>
+          <button class="vote-btn vote-no" data-choice="protiv">Против <span class="cnt" data-cnt="protiv">…</span></button>
+        </div>
+        <div class="vote-err">Не удалось связаться с сервером голосования. Проверьте интернет и обновите страницу.</div>
+        <div class="vote-note">Один голос с одного устройства. Голоса видны всем членам СД.</div>
+      </div>
+    </article>
+
+    <!-- ······· ГАБ в г. Ташкент ······· -->
+    <article class="card deal">
+      <div class="deal-top">
+        <h3>ГАБ в г. Ташкент<span>Готовый арендный актив в центре Ташкента</span></h3>
+        <span class="deal-tag">#ГАБ</span>
+      </div>
+      <p class="deal-desc">Коммерческий объект в центре Ташкента, рядом с Tashkent City – готовый арендный актив на реновацию. Проект уже оформлен через проектное ООО. Модель предполагает консервативную ставку аренды $22/м² с ежегодной индексацией 3%, что ниже текущих рыночных ориентиров для локации.</p>
+      <div class="deal-metrics">
+        <div class="dm"><b>$3,5 млн</b><span>объем инвестиций (с НДС)</span></div>
+        <div class="dm"><b>2 595 м²</b><span>общая площадь</span></div>
+        <div class="dm"><b>13% годовых</b><span>доходность от аренды</span></div>
+        <div class="dm"><b>7,7 лет</b><span>окупаемость</span></div>
+      </div>
+      <!-- ЗАМЕНИТЕ «#» на реальную ссылку на меморандум -->
+      <a class="memo-link" href="#" target="_blank" rel="noopener">Ссылка на меморандум →</a>
+      <div class="vote" data-vote="gab-tashkent">
+        <div class="vote-head">
+          <span class="vote-q">Взять проект в сбор?</span>
+          <span class="vote-status">✓ Ваш голос учтен</span>
+        </div>
+        <div class="vote-actions">
+          <button class="vote-btn vote-yes" data-choice="za">За <span class="cnt" data-cnt="za">…</span></button>
+          <button class="vote-btn vote-no" data-choice="protiv">Против <span class="cnt" data-cnt="protiv">…</span></button>
+        </div>
+        <div class="vote-err">Не удалось связаться с сервером голосования. Проверьте интернет и обновите страницу.</div>
+        <div class="vote-note">Один голос с одного устройства. Голоса видны всем членам СД.</div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ======================= 04 ПОРТФЕЛЬ ======================= -->
+<section id="portfolio" class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Портфельные компании</h2></div>
+  <div class="card tablecard">
+    <div class="pf-item"><span class="pf-name">Бани ЕрмолевЪ</span><span class="pf-text">Положительная динамика развития проекта</span><span class="pf-chip chip chip-ok">Позитив</span></div>
+    <div class="pf-item"><span class="pf-name">ГАБ Школа</span><span class="pf-text">Арендный поток в соответствии с условиями договора, регулярные выплаты в пользу инвесторов</span><span class="pf-chip chip chip-ok">Позитив</span></div>
+    <div class="pf-item"><span class="pf-name">LOFT 228</span><span class="pf-text">Соблюдается график строительства и продаж</span><span class="pf-chip chip chip-ok">Позитив</span></div>
+    <div class="pf-item"><span class="pf-name">NINJA</span><span class="pf-text">Проект предложил дополнительный раунд финансирования, ожидаем решения от синдикатора</span><span class="pf-chip chip chip-warn">Внимание</span></div>
+    <div class="pf-item"><span class="pf-name">PJV</span><span class="pf-text">Происходит модернизация проекта, расширение – за счет нераспределенной прибыли (в т.ч. инвесторов)</span><span class="pf-chip chip chip-neu">Нейтрально</span></div>
+    <div class="pf-item"><span class="pf-name">FACEROOM</span><span class="pf-text">Закрытие проекта</span><span class="pf-chip chip chip-bad">Закрытие</span></div>
+    <div class="pf-item"><span class="pf-name">Технопарк-2</span><span class="pf-text">Все объекты поставлены на кадастр, подписан договор с подрядчиком по реализации объекта</span><span class="pf-chip chip chip-ok">Позитив</span></div>
+    <div class="pf-item"><span class="pf-name">Букит</span><span class="pf-text">Ведутся работы по поиску клиентов на продажу земли, в данный момент заинтересованных нет</span><span class="pf-chip chip chip-warn">Внимание</span></div>
+    <div class="pf-item"><span class="pf-name">ZANOZA</span><span class="pf-text">Проект 3 месяца показывает положительный финансовый результат, в июле планируем зум с инвесторами для информирования</span><span class="pf-chip chip chip-ok">Позитив</span></div>
+    <div class="pf-item"><span class="pf-name">Маша и Медведь</span><span class="pf-text">Проект в банкротстве. Поручитель проекта В. Марков предложил переложить долг в свой новый проект, 2 из 3 инвесторов согласны. Один инвестор (самая большая сумма инвестиций – 10 млн руб.) изучает проект</span><span class="pf-chip chip chip-bad">Критично</span></div>
+    <div class="pf-item"><span class="pf-name">Дома в Ульяновске</span><span class="pf-text">Банк ПСБ инициировал процедуру банкротства с юрлицом, по которому директор и учредитель проекта (Сысуев) выступал поручителем. Земля, которая находится в залоге у наших инвесторов, будет продана с аукциона</span><span class="pf-chip chip chip-bad">Критично</span></div>
+    <div class="pf-item"><span class="pf-name">Дом Мечты</span><span class="pf-text">Ведется активная продажа объектов</span><span class="pf-chip chip chip-ok">Позитив</span></div>
+  </div>
+</section>
+
+<!-- ======================= 05 ЗПИФ ======================= -->
+<section id="zpif" class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">05</span><h2>ЗПИФ</h2></div>
+  <div class="zpif-grid">
+    <div class="card zpif"><span class="zpif-num">1</span><div><b>Иван Швайков</b><p>ЗПИФ «Живой капитал» зарегистрирован в реестре ЦБ РФ, квалификация пайщика пройдена, оценка компаний проведена, в процессе – подготовка к передаче долей ООО в ЗПИФ</p></div></div>
+    <div class="card zpif"><span class="zpif-num">2</span><div><b>Евгений Ларионов</b><p>ЗПИФ «ЕЛ Капитал» зарегистрирован в реестре ЦБ РФ, оценка компаний проведена, в процессе – подготовка к передаче долей ООО в ЗПИФ</p></div></div>
+    <div class="card zpif"><span class="zpif-num">3</span><div><b>Баден-Истра</b><p>Предварительно согласована структура сделки через ЗПИФ и личный фонд, дорабатывается финансовая модель проекта</p></div></div>
+    <div class="card zpif"><span class="zpif-num">4</span><div><b>Баден-апартаменты</b><p>Дорабатывается финансовая модель проекта</p></div></div>
+    <div class="card zpif"><span class="zpif-num">5</span><div><b>Сергей Епифанов</b><p>ПДУ ЗПИФ «Спорт Тюмени» согласованы с пайщиком, запущена регистрация ЗПИФ в ЦБ РФ, ожидаемая дата регистрации – 04.08.2026. Запущена оценка активов, дорабатывается финансовая модель проекта</p></div></div>
+    <div class="card zpif"><span class="zpif-num">6</span><div><b>Всеволод Баев</b><p>Совместно с Ольгой Шаровой готовим калькулятор ЗПИФ</p></div></div>
+    <div class="card zpif"><span class="zpif-num">7</span><div><b>Кристиан Шумов</b><p>Ожидаем, когда Кристиан продаст свою компанию, после этого возобновим обсуждение создания ЗПИФ</p></div></div>
+    <div class="card zpif"><span class="zpif-num">8</span><div><b>Станислав Мешков</b><p>Ожидаем, когда Станислав продаст свою компанию, после этого возобновим обсуждение создания ЗПИФ</p></div></div>
+  </div>
+</section>
+
+<!-- ======================= 06 HR ======================= -->
+<section id="hr" class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">06</span><h2>HR</h2></div>
+  <div class="grid" style="grid-template-columns:280px 1fr">
+    <div class="card stat">
+      <div class="stat-label">Состав команды</div>
+      <div class="stat-value">11 <small>чел.</small></div>
+    </div>
+    <div class="card" style="padding:18px 26px">
+      <div class="hr-row"><span class="hr-role">Проектный офис</span><span class="hr-bar"><i style="width:100%"></i></span><span class="hr-n">5</span></div>
+      <div class="hr-row"><span class="hr-role">Менеджмент</span><span class="hr-bar"><i style="width:40%"></i></span><span class="hr-n">2</span></div>
+      <div class="hr-row"><span class="hr-role">Комьюнити и продажи</span><span class="hr-bar"><i style="width:40%"></i></span><span class="hr-n">2</span></div>
+      <div class="hr-row"><span class="hr-role">Инвестиционный трекер</span><span class="hr-bar"><i style="width:20%"></i></span><span class="hr-n">1</span></div>
+      <div class="hr-row"><span class="hr-role">Менеджер направления ЗПИФ</span><span class="hr-bar"><i style="width:20%"></i></span><span class="hr-n">1</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 07 ФИНАНСЫ ======================= -->
+<section id="finance" class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Финансовый результат</h2></div>
+  <div class="grid grid-4">
+    <div class="card stat">
+      <div class="stat-label">Выручка, 2026</div>
+      <div class="stat-value">19,45 <small>млн ₽</small></div>
+      <div class="stat-hint">членство – 55% выручки</div>
+    </div>
+    <div class="card stat">
+      <div class="stat-label">Валовая прибыль</div>
+      <div class="stat-value">10,32 <small>млн ₽</small></div>
+      <div class="stat-hint">Gross Margin 53,1%</div>
+    </div>
+    <div class="card stat">
+      <div class="stat-label">EBITDA</div>
+      <div class="stat-value">3,51 <small>млн ₽</small></div>
+      <div class="stat-hint">18,0% от выручки</div>
+    </div>
+    <div class="card stat">
+      <div class="stat-label">Чистая прибыль</div>
+      <div class="stat-value">2,38 <small>млн ₽</small></div>
+      <div class="stat-hint">рентабельность 12,3%</div>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:16px">
+    <div class="card" style="padding:24px 26px">
+      <div class="stat-label" style="font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.07em;font-size:12px;margin-bottom:10px">Структура выручки</div>
+      <ul class="plainlist">
+        <li><span class="dt">10,74 млн ₽</span>Членство в фонде (55% выручки), включая ежегодные членские взносы DF – 10,24 млн ₽</li>
+        <li><span class="dt">4,66 млн ₽</span>Прочая выручка</li>
+        <li><span class="dt">4,04 млн ₽</span>Проектный офис</li>
+        <li><span class="dt">0,50 млн ₽</span>PDP</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:24px 26px">
+      <div class="stat-label" style="font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.07em;font-size:12px;margin-bottom:10px">Комментарий</div>
+      <p style="font-size:14.5px;color:var(--ink-2)">Прямые затраты составили 9,12 млн руб., что обеспечило валовую прибыль 10,32 млн руб. при Gross Margin 53,1%. После учета операционных расходов (COCA – 0,66 млн руб., G&amp;A – 6,16 млн руб.) EBITDA составила 3,51 млн руб. (18,0% от выручки). С учетом прочих доходов (0,48 млн руб.), прочих расходов (0,20 млн руб.) и налогов (1,40 млн руб.) чистая прибыль проекта составила 2,38 млн руб., рентабельность по чистой прибыли – 12,3%.</p>
+    </div>
+  </div>
+
+  <div class="card tablecard" style="margin-top:16px">
+    <div class="tbl-wrap tbl-pad">
+      <table>
+        <caption>P&amp;L по месяцам, млн ₽</caption>
+        <thead>
+          <tr><th>Показатель</th><th>Янв</th><th>Фев</th><th>Мар</th><th>Апр</th><th>Май</th><th>Июн</th><th>2026</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Выручка</td><td>1,85</td><td>2,61</td><td>6,50</td><td>4,03</td><td>2,51</td><td>1,96</td><td>19,45</td></tr>
+          <tr><td>Валовая прибыль</td><td>0,91</td><td>1,66</td><td>3,69</td><td>2,63</td><td>1,09</td><td>0,36</td><td>10,32</td></tr>
+          <tr><td>Gross Margin, %</td><td>49,2</td><td>63,5</td><td>56,8</td><td>65,2</td><td>43,3</td><td>18,3</td><td>53,1</td></tr>
+          <tr><td>EBITDA</td><td>0,21</td><td>0,42</td><td>2,55</td><td>1,20</td><td>0,01</td><td class="neg">−0,88</td><td>3,51</td></tr>
+          <tr><td>EBITDA, %</td><td>11,3</td><td>16,2</td><td>39,2</td><td>29,8</td><td>0,5</td><td class="neg">−45,1</td><td>18,0</td></tr>
+          <tr><td>Чистая прибыль</td><td>0,19</td><td>0,32</td><td>1,98</td><td>1,27</td><td class="neg">−0,29</td><td class="neg">−1,09</td><td>2,38</td></tr>
+          <tr><td>Чистая прибыль, %</td><td>10,5</td><td>12,1</td><td>30,5</td><td>31,6</td><td class="neg">−11,4</td><td class="neg">−55,6</td><td>12,3</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 08 ЗАЙМЫ ======================= -->
+<section id="loans" class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Займы</h2></div>
+  <div class="grid grid-2">
+    <div class="card tablecard">
+      <div class="tbl-wrap tbl-pad">
+        <table>
+          <caption>Займ под 22%</caption>
+          <thead><tr><th>Участник</th><th>Доля</th><th>Договор</th><th>Перевод</th><th>Остаток</th></tr></thead>
+          <tbody>
+            <tr><td>Баев</td><td>20%</td><td>1 000 000 ₽</td><td>1 000 000 ₽</td><td>0 ₽</td></tr>
+            <tr><td>Калашников</td><td>4%</td><td>200 000 ₽</td><td>200 000 ₽</td><td>0 ₽</td></tr>
+            <tr><td>Лашков</td><td>20%</td><td>1 000 000 ₽</td><td>500 000 ₽</td><td class="neg">500 000 ₽</td></tr>
+            <tr><td>Ларионов</td><td>30%</td><td>1 500 000 ₽</td><td>0 ₽</td><td class="neg">1 500 000 ₽</td></tr>
+            <tr><td>Мгеладзе</td><td>6%</td><td>300 000 ₽</td><td>0 ₽</td><td class="neg">300 000 ₽</td></tr>
+            <tr class="total"><td>Итого</td><td></td><td>4 000 000 ₽</td><td>1 700 000 ₽</td><td>2 300 000 ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card tablecard">
+      <div class="tbl-wrap tbl-pad">
+        <table>
+          <caption>Беспроцентный займ на финансирование ЗП И. Няшин</caption>
+          <thead><tr><th>Участник</th><th>Доля</th><th>Договор</th><th>Перевод</th><th>Остаток</th></tr></thead>
+          <tbody>
+            <tr><td>Баев</td><td>50%</td><td>1 176 000 ₽</td><td>1 176 000 ₽</td><td>0 ₽</td></tr>
+            <tr><td>Ларионов</td><td>50%</td><td>1 176 000 ₽</td><td>1 176 000 ₽</td><td>0 ₽</td></tr>
+            <tr class="total"><td>Итого</td><td></td><td>2 352 000 ₽</td><td>2 352 000 ₽</td><td>0 ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 09 ЮРИДИЧЕСКИЕ ВОПРОСЫ ======================= -->
+<section id="legal" class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">09</span><h2>Юридические вопросы</h2></div>
+  <div class="card legal-card">
+    <span class="deal-tag" style="align-self:flex-start">Вопрос на голосование</span>
+    <h3>Прекращение полномочий управляющего АО «Дом Фандейшн» Андросова и назначение на должность директора Елены Бухинской</h3>
+    <div class="vote" data-vote="legal-buhinskaya">
+      <div class="vote-head">
+        <span class="vote-q">Одобрить решение?</span>
+        <span class="vote-status">✓ Ваш голос учтен</span>
+      </div>
+      <div class="vote-actions">
+        <button class="vote-btn vote-yes" data-choice="za">За <span class="cnt" data-cnt="za">…</span></button>
+        <button class="vote-btn vote-no" data-choice="protiv">Против <span class="cnt" data-cnt="protiv">…</span></button>
+      </div>
+      <div class="vote-err">Не удалось связаться с сервером голосования. Проверьте интернет и обновите страницу.</div>
+      <div class="vote-note">Один голос с одного устройства. Голоса видны всем членам СД.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ======================= ПОДВАЛ ======================= -->
+<footer>
+  <div class="foot-in">
+    <div><b>Dome Foundation</b> · Отчет для Совета директоров · 2 квартал 2026</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   ГОЛОСОВАНИЕ
+   Хранилище счетчиков — бесплатный публичный счетчик Abacus
+   (https://abacus.jasoncameron.dev). Регистрация не нужна.
+   Счетчики глобальные: голоса видят все посетители сайта.
+   ============================================================ */
+const API = 'https://abacus.jasoncameron.dev';
+
+/* Пространство имен счетчиков. Уникальная строка для этого отчета.
+   Если захотите «обнулить» голосование — поменяйте суффикс (например, -v2). */
+const NAMESPACE = new URLSearchParams(location.search).get('ns') || 'dome-foundation-sd-q2-2026-vx84';
+
+/* Получить значение счетчика (404 = счетчик еще не создан = 0 голосов) */
+async function getCount(key){
+  const r = await fetch(`${API}/get/${NAMESPACE}/${key}`, {cache:'no-store'});
+  if (r.status === 404) return 0;
+  if (!r.ok) throw new Error('API error ' + r.status);
+  const d = await r.json();
+  return d.value ?? 0;
+}
+
+/* Увеличить счетчик на 1, вернуть новое значение */
+async function hitCount(key){
+  const r = await fetch(`${API}/hit/${NAMESPACE}/${key}`, {cache:'no-store'});
+  if (!r.ok) throw new Error('API error ' + r.status);
+  const d = await r.json();
+  return d.value ?? 0;
+}
+
+const voteBlocks = document.querySelectorAll('[data-vote]');
+
+/* Отрисовать состояние «голос отдан» */
+function markVoted(block, choice){
+  block.classList.add('voted');
+  block.querySelector('.vote-status').classList.add('show');
+  const btn = block.querySelector(`.vote-btn[data-choice="${choice}"]`);
+  if (btn) btn.classList.add('chosen');
+}
+
+/* Обновить счетчики одного блока */
+async function refreshBlock(block){
+  const id = block.dataset.vote;
+  for (const choice of ['za','protiv']){
+    try{
+      const n = await getCount(`${id}-${choice}`);
+      block.querySelector(`[data-cnt="${choice}"]`).textContent = n;
+    }catch(e){
+      block.querySelector(`[data-cnt="${choice}"]`).textContent = '—';
+    }
+  }
+}
+
+/* Обновить все счетчики */
+function refreshAll(){ voteBlocks.forEach(refreshBlock); }
+
+/* Обработчики кнопок */
+voteBlocks.forEach(block => {
+  const id = block.dataset.vote;
+  const lsKey = `df-vote-${NAMESPACE}-${id}`;
+
+  /* защита от повторного голосования: голос уже отдан с этого устройства */
+  const prev = localStorage.getItem(lsKey);
+  if (prev) markVoted(block, prev);
+
+  block.querySelectorAll('.vote-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      if (localStorage.getItem(lsKey)) return;           // уже голосовал
+      const choice = btn.dataset.choice;
+      block.style.pointerEvents = 'none';                // защита от даблклика
+      try{
+        const n = await hitCount(`${id}-${choice}`);
+        localStorage.setItem(lsKey, choice);
+        block.querySelector(`[data-cnt="${choice}"]`).textContent = n;
+        markVoted(block, choice);
+        block.querySelector('.vote-err').classList.remove('show');
+      }catch(e){
+        block.querySelector('.vote-err').classList.add('show');
+      }finally{
+        block.style.pointerEvents = '';
+      }
+    });
+  });
+});
+
+/* Первичная загрузка + автообновление каждые 45 сек + при возврате на вкладку */
+refreshAll();
+setInterval(refreshAll, 45000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) refreshAll();
+});
+
+/* ============================================================
+   Анимация появления секций
+   ============================================================ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, {threshold:.08});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
